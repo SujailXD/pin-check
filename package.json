@@ -1,0 +1,11 @@
+{
+  "name": "pin-check",
+  "version": "1.0.0",
+  "description": "Paste an Arduino or ESP32 sketch and find wrong or clashing pins before you wire it.",
+  "license": "MIT",
+  "author": "SujailXD",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

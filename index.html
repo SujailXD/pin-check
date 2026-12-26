@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pin Check</title>
+<meta name="description" content="Find wrong or clashing pins in an Arduino or ESP32 sketch.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="container">
+  <div><h1>Pin Check</h1><p>Find wrong or clashing pins in an Arduino or ESP32 sketch.</p></div>
+  <div class="brand"><a href="https://github.com/SujailXD"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>SujailXD</a><img src="assets/nebucoders-on-light.png" alt="NebuCoders" width="360" height="76"></div>
+</div></header>
+<main class="container">
+<noscript><p>This tool needs JavaScript. Everything runs on your own device.</p></noscript>
+<div class="work">
+  <section class="stack" aria-labelledby="h-code">
+    <div class="bar">
+      <div class="grow"><label for="board">Board</label><select id="board" name="board"></select></div>
+      <div class="grow"><label for="example">Example</label><select id="example" name="example"></select></div>
+    </div>
+    <div>
+      <div class="head"><h2 id="h-code">Sketch</h2><div class="bar"><button class="btn" type="button" id="open">Open .ino file</button><button class="btn" type="button" id="clear">Clear</button></div></div>
+      <input type="file" id="file" accept=".ino,.cpp,.c,.h,.txt" hidden>
+      <div class="editor"><div class="gutter" aria-hidden="true"></div><textarea id="code" name="code" aria-label="Arduino sketch" placeholder="Paste your sketch here" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+      <p class="small" id="guess"></p>
+    </div>
+  </section>
+  <section class="stack" aria-label="Results">
+    <div><div class="head"><h2 id="verdict" role="status" aria-live="polite"></h2><button class="btn btn--text" type="button" id="share">Copy a link to this check</button></div>
+      <div class="sheet" id="results"></div></div>
+    <div><div class="head"><h2>Pins on this board</h2><span class="small" id="free"></span></div><div class="sheet"><div class="strip" id="strip"></div></div></div>
+  </section>
+</div>
+</main>
+<footer><div class="container"><p class="small">Everything runs in your browser. Nothing you type is sent anywhere.</p><a href="https://github.com/SujailXD/pin-check">Source code on GitHub</a></div></footer>
+<script src="boards.js"></script>
+<script src="engine.js"></script>
+<script src="examples.js"></script>
+<script src="editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
